@@ -104,6 +104,35 @@ function Navbar() {
             </NavLink>
           )}
 
+          {/* Admin Navigation */}
+          {user?.role === "Admin" && (
+            <>
+              <NavLink
+                to="/admin/events"
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  isActive
+                    ? "professional-nav-link active"
+                    : "professional-nav-link"
+                }
+              >
+                Manage Events
+              </NavLink>
+
+              <NavLink
+                to="/admin/users"
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  isActive
+                    ? "professional-nav-link active"
+                    : "professional-nav-link"
+                }
+              >
+                Manage Users
+              </NavLink>
+            </>
+          )}
+
           {/* Authentication Actions */}
           {token ? (
             <div className="professional-user-area">
