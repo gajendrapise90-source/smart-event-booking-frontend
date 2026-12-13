@@ -1,38 +1,55 @@
-# Smart Event Booking & Management Platform
+# Smart Event Booking – Frontend
 
-A MERN Stack-based web application that allows users to explore events, book tickets, manage their bookings, and cancel eligible reservations.
-
-## Project Overview
-
-The Smart Event Booking & Management Platform provides a simple and user-friendly interface for event discovery and ticket booking.
-
-The frontend is developed using React.js and communicates with the backend through REST APIs.
-
-## Technologies Used
-
-- React.js
-- Vite
-- JavaScript
-- HTML5
-- CSS3
-- Axios
-- React Router DOM
-- Node.js
-- Express.js
-- MongoDB
+A modern, responsive event booking platform built with **React.js and Vite**. Users can explore events, book tickets and manage bookings, while organizers and administrators can manage events and platform activities through role-based dashboards.
 
 ## Features
 
-- User Registration and Login
-- Browse Available Events
-- View Event Details
-- Book Event Tickets
-- Select Ticket Quantity
-- View Booking History
-- Cancel Eligible Bookings
-- Display Booking Status
-- Responsive User Interface
-- JWT-based Authentication
+### Authentication
+- User registration and login
+- Forgot password functionality
+- Password reset using a token
+- Protected routes and role-based access
+- Logout functionality
+
+### User
+- User dashboard
+- Browse published events
+- View event details
+- Book event tickets
+- View booking history
+- Manage booking cancellations
+
+### Organizer
+- Organizer dashboard
+- Create and manage events
+- View personal events
+- Edit event details
+- Manage event publishing workflow
+
+### Admin
+- Admin dashboard
+- Manage events
+- Create and edit events
+- Manage users
+- View and manage bookings
+
+### UI and Experience
+- Responsive design
+- Navigation and footer components
+- Role-based navigation
+- Loading and error states
+- Mobile-friendly layouts
+
+## Tech Stack
+
+- React.js
+- Vite
+- React Router DOM
+- Axios
+- JavaScript
+- HTML5
+- CSS3
+- REST API integration
 
 ## Project Structure
 
@@ -42,88 +59,114 @@ frontend/
 ├── src/
 │   ├── assets/
 │   ├── components/
-│   │   ├── Navbar.jsx
-│   │   └── Footer.jsx
+│   │   ├── Footer.jsx
+│   │   └── Navbar.jsx
 │   ├── pages/
+│   │   ├── admin/
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── AdminLayout.jsx
+│   │   │   ├── ManageBookings.jsx
+│   │   │   ├── ManageEvents.jsx
+│   │   │   └── ManageUsers.jsx
+│   │   ├── organizer/
+│   │   │   ├── OrganizerDashboard.jsx
+│   │   │   ├── OrganizerLayout.jsx
+│   │   │   └── MyEvents.jsx
+│   │   ├── user/
+│   │   │   ├── UserDashboard.jsx
+│   │   │   ├── UserEvents.jsx
+│   │   │   ├── UserEventDetails.jsx
+│   │   │   └── UserLayout.jsx
 │   │   ├── Events.jsx
 │   │   ├── EventDetails.jsx
 │   │   ├── Login.jsx
 │   │   ├── Register.jsx
-│   │   ├── MyBookings.jsx
-│   │   └── NotFound.jsx
+│   │   ├── ForgotPassword.jsx
+│   │   └── ResetPassword.jsx
 │   ├── services/
 │   │   └── api.js
 │   ├── App.jsx
 │   ├── App.css
-│   └── main.jsx
+│   └── index.css
+├── index.html
 ├── package.json
-└── README.md
+└── vite.config.js
 ```
 
 ## Installation and Setup
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/gajendrapise90-source/smart-event-booking-frontend.git
 ```
 
-### 2. Navigate to the Frontend Folder
+### 2. Navigate to the project
 
 ```bash
 cd smart-event-booking-frontend
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Start the Development Server
+### 4. Configure the backend API
+
+Make sure the backend server is running and configure the API base URL in:
+
+```text
+src/services/api.js
+```
+
+### 5. Start the development server
 
 ```bash
 npm run dev
 ```
 
-### 5. Open in Browser
+Open the URL displayed in your terminal, usually:
 
 ```text
 http://localhost:5173
 ```
 
+## Application Routes
+
+| Module | Routes |
+|---|---|
+| Public | `/events`, `/events/:id` |
+| Authentication | `/login`, `/register` |
+| Password | `/forgot-password`, `/reset-password/:token` |
+| User | `/user/dashboard`, `/user/events`, `/user/my-bookings` |
+| Organizer | `/organizer/dashboard`, `/organizer/events`, `/organizer/my-events` |
+| Admin | `/admin/dashboard`, `/admin/events`, `/admin/users`, `/admin/bookings` |
+
+Additional create and edit event routes are available in the organizer and admin modules.
+
 ## Backend Integration
 
-The frontend communicates with the backend REST API.
+The frontend communicates with the Smart Event Booking backend through REST APIs using Axios.
 
-**Backend Repository:**
+- JWT-based authentication
+- Event listing and details
+- Ticket booking
+- Booking history
+- Booking cancellation
+- Event and user management
+
+## Backend Repository
 
 https://github.com/gajendrapise90-source/smart-event-booking-backend
 
-Make sure the backend server and MongoDB are running before using the application.
+## Frontend Repository
 
-The frontend API base URL is configured in:
+https://github.com/gajendrapise90-source/smart-event-booking-frontend
 
-`src/services/api.js`
+## Author
 
-```javascript
-baseURL: "http://localhost:5000/api"
-```
+**Gajendra Pise**
 
-## Booking Rules
-
-- Users can book available event tickets.
-- Ticket quantity must be between 1 and 10.
-- Bookings depend on available event capacity.
-- Users can view their own booking history.
-- Booking cancellation is restricted within 24 hours of the event.
-
-## Project Repositories
-
-- **Frontend:** https://github.com/gajendrapise90-source/smart-event-booking-frontend
-- **Backend:** https://github.com/gajendrapise90-source/smart-event-booking-backend
-
-## Project Type
-
-MERN Stack Minor Project
-
+Smart Event Booking – MERN Stack Project
