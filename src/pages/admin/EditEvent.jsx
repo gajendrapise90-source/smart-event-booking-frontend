@@ -40,7 +40,11 @@ function EditEvent() {
       try {
         setLoading(true);
 
-        const response = await api.get(`/events/${id}`);
+const response = await api.get(`/events/${id}`, {
+  headers: {
+    Authorization: `Bearer ${localStorage.getItem("token")}`,
+  },
+});        
         const event = response.data.data;
 
         setFormData({
@@ -95,9 +99,16 @@ function EditEvent() {
 
       await api.put(`/events/${id}`, payload);
 
-      navigate("/admin/events", {
-        state: { message: "Event updated successfully." },
-      });
+const user = JSON.parse(localStorage.getItem("user") || "null");
+
+navigate(
+  user?.role === "Organizer"
+    ? "/organizer/my-events"
+    : "/admin/events",
+  {
+    state: { message: "Event updated successfully." },
+  }
+);
     } catch (err) {
       setError(
         err.response?.data?.message || "Unable to update event."
@@ -108,21 +119,46 @@ function EditEvent() {
   };
 
   if (loading) {
-    return <div className="event-form-page">Loading event details...</div>;
+    return (
+      <div className="create-event-page">
+        <div className="edit-event-loading">
+          <div className="edit-event-spinner"></div>
+          <p>Loading event details...</p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="event-form-page">
-      <div className="event-form-container">
-        <div className="event-form-header">
+    <div className="create-event-page">
+      <div className="create-event-header">
+        <div>
           <span className="manage-events-label">EVENT MANAGEMENT</span>
           <h1>Edit Event</h1>
-          <p>Update your event information.</p>
+          <p>Update your event information and keep everything current.</p>
         </div>
 
-        {error && <div className="event-error-message">{error}</div>}
+        <Link to="/admin/events" className="create-event-back">
+          ← Back to Events
+        </Link>
+      </div>
 
-        <form onSubmit={handleSubmit} className="event-form">
+      {error && (
+        <div className="event-error-message">
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="create-event-form">
+        <div className="create-event-section">
+          <div className="create-event-section-heading">
+            <div className="create-event-section-icon">01</div>
+            <div>
+              <h2>Basic Information</h2>
+              <p>Update the main details of your event.</p>
+            </div>
+          </div>
+
           <div className="event-form-group">
             <label htmlFor="title">Event Title *</label>
             <input
@@ -133,11 +169,12 @@ function EditEvent() {
               onChange={handleChange}
               maxLength={150}
               required
+              placeholder="Enter event title"
             />
           </div>
 
           <div className="event-form-group">
-            <label htmlFor="description">Description</label>
+            <label htmlFor="description">Event Description</label>
             <textarea
               id="description"
               name="description"
@@ -145,11 +182,15 @@ function EditEvent() {
               onChange={handleChange}
               maxLength={5000}
               rows={5}
+              placeholder="Describe your event..."
             />
+            <span className="event-form-hint">
+              Maximum 5000 characters.
+            </span>
           </div>
 
           <div className="event-form-group">
-            <label htmlFor="location">Location *</label>
+            <label htmlFor="location">Event Location *</label>
             <input
               id="location"
               type="text"
@@ -158,7 +199,18 @@ function EditEvent() {
               onChange={handleChange}
               maxLength={300}
               required
+              placeholder="Enter event location"
             />
+          </div>
+        </div>
+
+        <div className="create-event-section">
+          <div className="create-event-section-heading">
+            <div className="create-event-section-icon">02</div>
+            <div>
+              <h2>Schedule</h2>
+              <p>Update the event date and timings.</p>
+            </div>
           </div>
 
           <div className="event-form-row">
@@ -187,6 +239,16 @@ function EditEvent() {
               />
             </div>
           </div>
+        </div>
+
+        <div className="create-event-section">
+          <div className="create-event-section-heading">
+            <div className="create-event-section-icon">03</div>
+            <div>
+              <h2>Ticket Information</h2>
+              <p>Update capacity and ticket pricing.</p>
+            </div>
+          </div>
 
           <div className="event-form-row">
             <div className="event-form-group">
@@ -200,7 +262,11 @@ function EditEvent() {
                 min="1"
                 step="1"
                 required
+                placeholder="Enter total seats"
               />
+              <span className="event-form-hint">
+                Maximum number of attendees.
+              </span>
             </div>
 
             <div className="event-form-group">
@@ -214,9 +280,17 @@ function EditEvent() {
                 min="0"
                 step="any"
                 required
+                placeholder="Enter ticket price"
               />
+              <span className="event-form-hint">
+                Enter 0 for a free event.
+              </span>
             </div>
           </div>
+        </div>
+
+        <div className="create-event-form-footer">
+          <p>Fields marked with * are required.</p>
 
           <div className="event-form-actions">
             <Link to="/admin/events" className="event-cancel-button">
@@ -228,11 +302,11 @@ function EditEvent() {
               className="event-submit-button"
               disabled={saving}
             >
-              {saving ? "Updating..." : "Update Event"}
+              {saving ? "Updating Event..." : "Save Changes"}
             </button>
           </div>
-        </form>
-      </div>
+        </div>
+      </form>
     </div>
   );
 }

@@ -5,7 +5,12 @@ import api from "../../services/api";
 
 function CreateEvent() {
   const navigate = useNavigate();
+const user = JSON.parse(localStorage.getItem("user") || "null");
 
+const eventsPath =
+  user?.role === "Organizer"
+    ? "/organizer/my-events"
+    : "/admin/events";
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -50,9 +55,9 @@ function CreateEvent() {
 
       await api.post("/events", payload);
 
-      navigate("/admin/events", {
-        state: { message: "Event created successfully." },
-      });
+navigate(eventsPath, {
+  state: { message: "Event created successfully." },
+});
     } catch (err) {
       setError(
         err.response?.data?.message || "Unable to create event."
@@ -63,17 +68,35 @@ function CreateEvent() {
   };
 
   return (
-    <div className="event-form-page">
-      <div className="event-form-container">
-        <div className="event-form-header">
+    <div className="create-event-page">
+      <div className="create-event-header">
+        <div>
           <span className="manage-events-label">EVENT MANAGEMENT</span>
           <h1>Create New Event</h1>
-          <p>Enter the details below to create an event.</p>
+          <p>Set up your event by providing the information below.</p>
         </div>
 
-        {error && <div className="event-error-message">{error}</div>}
+<Link to={eventsPath} className="create-event-back">
+  ← Back to Events
+</Link>
+      </div>
 
-        <form onSubmit={handleSubmit} className="event-form">
+      {error && (
+        <div className="event-error-message">
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="create-event-form">
+        <div className="create-event-section">
+          <div className="create-event-section-heading">
+            <div className="create-event-section-icon">01</div>
+            <div>
+              <h2>Basic Information</h2>
+              <p>Provide the main details of your event.</p>
+            </div>
+          </div>
+
           <div className="event-form-group">
             <label htmlFor="title">Event Title *</label>
             <input
@@ -84,12 +107,12 @@ function CreateEvent() {
               onChange={handleChange}
               maxLength={150}
               required
-              placeholder="Enter event title"
+              placeholder="e.g. MERN Stack Developer Workshop"
             />
           </div>
 
           <div className="event-form-group">
-            <label htmlFor="description">Description</label>
+            <label htmlFor="description">Event Description</label>
             <textarea
               id="description"
               name="description"
@@ -97,12 +120,15 @@ function CreateEvent() {
               onChange={handleChange}
               maxLength={5000}
               rows={5}
-              placeholder="Describe your event"
+              placeholder="Write a detailed description about your event..."
             />
+            <span className="event-form-hint">
+              Maximum 5000 characters.
+            </span>
           </div>
 
           <div className="event-form-group">
-            <label htmlFor="location">Location *</label>
+            <label htmlFor="location">Event Location *</label>
             <input
               id="location"
               type="text"
@@ -111,8 +137,18 @@ function CreateEvent() {
               onChange={handleChange}
               maxLength={300}
               required
-              placeholder="Enter event location"
+              placeholder="Enter venue or event location"
             />
+          </div>
+        </div>
+
+        <div className="create-event-section">
+          <div className="create-event-section-heading">
+            <div className="create-event-section-icon">02</div>
+            <div>
+              <h2>Schedule</h2>
+              <p>Choose when your event will take place.</p>
+            </div>
           </div>
 
           <div className="event-form-row">
@@ -141,6 +177,16 @@ function CreateEvent() {
               />
             </div>
           </div>
+        </div>
+
+        <div className="create-event-section">
+          <div className="create-event-section-heading">
+            <div className="create-event-section-icon">03</div>
+            <div>
+              <h2>Ticket Information</h2>
+              <p>Configure the available seats and ticket price.</p>
+            </div>
+          </div>
 
           <div className="event-form-row">
             <div className="event-form-group">
@@ -154,8 +200,11 @@ function CreateEvent() {
                 min="1"
                 step="1"
                 required
-                placeholder="Enter total seats"
+                placeholder="e.g. 100"
               />
+              <span className="event-form-hint">
+                Maximum number of attendees.
+              </span>
             </div>
 
             <div className="event-form-group">
@@ -169,26 +218,32 @@ function CreateEvent() {
                 min="0"
                 step="any"
                 required
-                placeholder="Enter ticket price"
+                placeholder="e.g. 499"
               />
+              <span className="event-form-hint">
+                Enter 0 for a free event.
+              </span>
             </div>
           </div>
+        </div>
+
+        <div className="create-event-form-footer">
+          <p>Fields marked with * are required.</p>
 
           <div className="event-form-actions">
-            <Link to="/admin/events" className="event-cancel-button">
-              Cancel
-            </Link>
-
+<Link to={eventsPath} className="event-cancel-button">
+  Cancel
+</Link>
             <button
               type="submit"
               className="event-submit-button"
               disabled={loading}
             >
-              {loading ? "Creating..." : "Create Event"}
+              {loading ? "Creating Event..." : "Create Event"}
             </button>
           </div>
-        </form>
-      </div>
+        </div>
+      </form>
     </div>
   );
 }

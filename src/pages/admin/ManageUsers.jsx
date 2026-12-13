@@ -9,7 +9,7 @@ function ManageUsers() {
   const [message, setMessage] = useState("");
   const [updatingId, setUpdatingId] = useState("");
   const [deletingId, setDeletingId] = useState("");
-
+  const [statusUpdatingId, setStatusUpdatingId] = useState("");
   const fetchUsers = async () => {
     try {
       setLoading(true);
@@ -48,6 +48,29 @@ function ManageUsers() {
       setUpdatingId("");
     }
   };
+
+  const handleStatusChange = async (userId, isActive) => {
+  try {
+    setStatusUpdatingId(userId);
+    setError("");
+    setMessage("");
+
+    await api.patch(`/admin/users/${userId}/status`, { isActive });
+
+    setMessage(
+      `User account ${isActive ? "activated" : "deactivated"} successfully.`
+    );
+
+    await fetchUsers();
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+      "Unable to update account status."
+    );
+  } finally {
+    setStatusUpdatingId("");
+  }
+};
 
   const handleDelete = async (userId) => {
     const confirmed = window.confirm(
@@ -104,6 +127,7 @@ function ManageUsers() {
                 <th>Email</th>
                 <th>Role</th>
                 <th>Actions</th>
+                <th>Status</th>
               </tr>
             </thead>
 
@@ -135,6 +159,26 @@ function ManageUsers() {
                       {deletingId === user._id ? "Deleting..." : "Delete"}
                     </button>
                   </td>
+                  <td>
+  <span className={user.isActive === false ? "event-status-cancelled" : "event-status-published"}>
+    {user.isActive === false ? "Inactive" : "Active"}
+  </span>
+
+  <button
+    type="button"
+    className="toggle-event-button"
+    disabled={statusUpdatingId === user._id}
+    onClick={() =>
+      handleStatusChange(user._id, user.isActive === false)
+    }
+  >
+    {statusUpdatingId === user._id
+      ? "Updating..."
+      : user.isActive === false
+        ? "Activate"
+        : "Deactivate"}
+  </button>
+</td>
                 </tr>
               ))}
             </tbody>
